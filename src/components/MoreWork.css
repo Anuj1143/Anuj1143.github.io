@@ -1,0 +1,165 @@
+.more__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.more__head .section-title {
+  margin-top: 1rem;
+}
+
+.more__all {
+  font: 600 0.95rem/1 var(--f-display);
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 0.3rem;
+}
+
+.more__list {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.more__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(12rem, 1.1fr) 2fr minmax(9rem, 0.8fr) 5rem 2rem;
+  align-items: center;
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 2.2vw, 1.75rem) 0.75rem;
+  border-bottom: 1px solid var(--line);
+  isolation: isolate;
+  transition: color 0.45s var(--e-out);
+}
+
+/* Fill sweeps up from the bottom on hover. */
+.more__row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s var(--e-out);
+}
+
+.more__idx,
+.more__year,
+.more__tags {
+  font: 500 0.72rem/1.3 var(--f-mono);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.more__idx {
+  color: var(--accent-ink);
+}
+
+
+.more__name {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  font: 700 clamp(1.25rem, 2vw, 1.9rem)/1.05 var(--f-display);
+  letter-spacing: -0.03em;
+  transition: transform 0.55s var(--e-out);
+}
+
+
+.more__note {
+  font: italic 400 0.95rem/1 var(--f-serif);
+  letter-spacing: 0;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.more__desc {
+  font: 400 0.95rem/1.5 var(--f-display);
+  color: var(--ink-soft);
+  transition: color 0.45s;
+}
+
+
+.more__year {
+  text-align: right;
+}
+
+.more__arrow {
+  justify-self: end;
+  font: 600 1.2rem/1 var(--f-display);
+  transition: transform 0.55s var(--e-out);
+}
+
+
+/* Hover fills only where hover is real, so taps on touch screens don't leave rows stuck. */
+@media (hover: hover) {
+  .more__row:hover,
+  .more__row:focus-visible {
+    color: var(--bone);
+  }
+
+  .more__row:hover::before,
+  .more__row:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  .more__row:hover .more__idx {
+    color: var(--accent);
+  }
+
+  .more__row:hover .more__name {
+    transform: translateX(0.6rem);
+  }
+
+  .more__row:hover .more__desc {
+    color: var(--bone-dim);
+  }
+
+  .more__row:hover .more__arrow {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+}
+
+.more__row:focus-visible {
+  color: var(--bone);
+}
+
+.more__row:focus-visible::before {
+  transform: scaleY(1);
+}
+
+@media (max-width: 1000px) {
+  .more__row {
+    grid-template-columns: 2.5rem 1fr auto;
+    grid-template-areas:
+      "idx name arrow"
+      ". desc desc"
+      ". tags year";
+    row-gap: 0.5rem;
+  }
+  .more__idx {
+    grid-area: idx;
+  }
+  .more__name {
+    grid-area: name;
+  }
+  .more__desc {
+    grid-area: desc;
+  }
+  .more__tags {
+    grid-area: tags;
+  }
+  .more__year {
+    grid-area: year;
+  }
+  .more__arrow {
+    grid-area: arrow;
+  }
+}

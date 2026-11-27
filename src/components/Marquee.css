@@ -1,0 +1,64 @@
+.marquee {
+  position: relative;
+  padding: clamp(3rem, 7vw, 6rem) 0;
+  overflow: clip;
+  display: grid;
+}
+
+.marquee__band {
+  grid-area: 1 / 1;
+  width: 112vw;
+  margin-left: -6vw;
+  padding: clamp(0.8rem, 1.4vw, 1.3rem) 0;
+  overflow: hidden;
+}
+
+.marquee__band--accent {
+  background: var(--accent);
+  color: var(--ink);
+  transform: rotate(-2.5deg);
+  z-index: 1;
+}
+
+.marquee__band--ink {
+  background: var(--ink);
+  color: var(--bone);
+  transform: rotate(2deg);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__group {
+  list-style: none;
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee__group li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font: 750 clamp(1.6rem, 4.2vw, 4rem)/1 var(--f-display);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.marquee__band--ink .marquee__group li {
+  font: italic 400 clamp(1.7rem, 4.4vw, 4.2rem)/1 var(--f-serif);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.marquee__star {
+  display: inline-block;
+  margin: 0 0.55em;
+  font-size: 0.6em;
+}
+
+.marquee__band--ink .marquee__star {
+  color: var(--accent);
+}

@@ -1,0 +1,99 @@
+.cursor {
+  display: none;
+}
+
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.has-cursor input,
+.has-cursor textarea {
+  cursor: text !important;
+}
+
+.has-cursor .cursor {
+  display: block;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.has-cursor .cursor.is-visible {
+  opacity: 1;
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor__ring-shape {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.45s var(--e-out),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.3s var(--e-out), opacity 0.2s;
+}
+
+.cursor__label {
+  font: 600 0.5rem/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.cursor[data-state="link"] .cursor__ring-shape {
+  transform: scale(1.7);
+  background: #fff;
+}
+
+.cursor[data-state="link"] .cursor__dot {
+  opacity: 0;
+}
+
+.cursor[data-state="view"] .cursor__ring-shape {
+  transform: scale(2.6);
+  background: #fff;
+}
+
+.cursor[data-state="view"] .cursor__label {
+  opacity: 1;
+}
+
+.cursor[data-state="view"] .cursor__dot {
+  opacity: 0;
+}
+
+.cursor[data-state="text"] .cursor__ring-shape {
+  transform: scale(0.4);
+}
+
+.cursor.is-down .cursor__ring-shape {
+  transform: scale(0.8);
+}

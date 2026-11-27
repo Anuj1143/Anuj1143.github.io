@@ -1,0 +1,232 @@
+.stack {
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.stack__head {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.stack .section-title em {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(200px, auto);
+  gap: 12px;
+}
+
+.bento__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  border-radius: var(--radius);
+  background: #141414;
+  border: 1px solid var(--line-dark);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Pointer spotlight + glowing border, positioned per-card via --mx/--my */
+.bento__card::before,
+.bento__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.bento__card::before {
+  z-index: -1;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 91 31 / 0.13), transparent 55%);
+}
+
+.bento__card::after {
+  padding: 1px;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 91 31 / 0.85), transparent 60%);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.bento:hover .bento__card::before,
+.bento:hover .bento__card::after {
+  opacity: 1;
+}
+
+.bento__card--xl {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.bento__card--wide {
+  grid-column: span 2;
+}
+
+.bento__card--full {
+  grid-column: 1 / -1;
+}
+
+.bento__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bento__title {
+  font: 500 0.72rem/1.3 var(--f-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+.bento__lead {
+  font: 750 clamp(1.8rem, 2.8vw, 2.8rem)/0.95 var(--f-display);
+  letter-spacing: -0.04em;
+}
+
+.bento__card--xl .bento__lead {
+  font-size: clamp(2.6rem, 5.6vw, 5.8rem);
+  font-variation-settings: "opsz" 96;
+}
+
+.bento__card--xl .bento__lead::after {
+  content: "";
+  display: block;
+  width: 3.2rem;
+  height: 4px;
+  margin-top: 1.25rem;
+  background: var(--accent);
+}
+
+.bento__note {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font: 400 clamp(1rem, 1.25vw, 1.2rem)/1.5 var(--f-display);
+  color: var(--bone-dim);
+}
+
+.bento__chips {
+  margin-top: auto;
+}
+
+.bento__card--xl .bento__chips li {
+  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  padding: 0.5rem 0.8rem;
+}
+
+/* DSA bars */
+.dsa {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: auto;
+}
+
+.dsa__sum {
+  font: 500 0.75rem/1.4 var(--f-mono);
+  color: var(--bone-dim);
+}
+
+.dsa__sum b {
+  color: var(--bone);
+}
+
+.dsa__bars {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.dsa__bars li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 2rem;
+  align-items: center;
+  gap: 0.75rem;
+  font: 500 0.7rem/1 var(--f-mono);
+}
+
+.dsa__topic {
+  color: var(--bone-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dsa__track {
+  height: 8px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+
+.dsa__fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--w) * 100%);
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+.dsa__bars li:nth-child(n + 4) .dsa__fill {
+  background: rgb(255 91 31 / 0.55);
+}
+
+.dsa__n {
+  text-align: right;
+}
+
+.practices {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.practices li {
+  font: 600 clamp(1.1rem, 2vw, 1.75rem)/1.15 var(--f-display);
+  letter-spacing: -0.02em;
+}
+
+.practices li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.75rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+@media (max-width: 1100px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bento__card--xl {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento__card--xl,
+  .bento__card--wide {
+    grid-column: auto;
+  }
+  .dsa__bars li {
+    grid-template-columns: 7.5rem 1fr 2rem;
+  }
+}
