@@ -13,7 +13,7 @@
   font-family: var(--f-serif);
   font-style: italic;
   font-weight: 400;
-  color: var(--accent);
+  color: var(--accent-soft);
   letter-spacing: -0.02em;
 }
 
@@ -31,15 +31,15 @@
   gap: 1.25rem;
   padding: clamp(1.1rem, 2vw, 1.75rem);
   border-radius: var(--radius);
-  background: #141414;
+  background: var(--ink-2);
   border: 1px solid var(--line-dark);
   overflow: hidden;
   isolation: isolate;
+  transition: border-color 0.4s;
 }
 
-/* Pointer spotlight + glowing border, positioned per-card via --mx/--my */
-.bento__card::before,
-.bento__card::after {
+/* Pointer spotlight on the hovered card, positioned via --mx/--my */
+.bento__card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -51,20 +51,14 @@
 
 .bento__card::before {
   z-index: -1;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(255 91 31 / 0.13), transparent 55%);
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / 0.2), transparent 55%);
 }
 
-.bento__card::after {
-  padding: 1px;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(255 91 31 / 0.85), transparent 60%);
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
+.bento__card:hover {
+  border-color: rgb(var(--accent-rgb) / 0.55);
 }
 
-.bento:hover .bento__card::before,
-.bento:hover .bento__card::after {
+.bento__card:hover::before {
   opacity: 1;
 }
 
@@ -183,7 +177,7 @@
 }
 
 .dsa__bars li:nth-child(n + 4) .dsa__fill {
-  background: rgb(255 91 31 / 0.55);
+  background: rgb(var(--accent-rgb) / 0.55);
 }
 
 .dsa__n {
@@ -205,7 +199,7 @@
 .practices li:not(:last-child)::after {
   content: "/";
   margin-left: 0.75rem;
-  color: var(--accent);
+  color: var(--mint);
   font-weight: 400;
 }
 

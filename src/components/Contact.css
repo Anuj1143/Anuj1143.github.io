@@ -1,16 +1,7 @@
 .contact {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   overflow: clip;
-}
-
-.contact .label__idx {
-  color: var(--ink);
-}
-
-.contact .label__method {
-  background: var(--ink);
-  color: var(--accent);
 }
 
 .contact__title {
@@ -24,10 +15,6 @@
   text-transform: uppercase;
   font-variation-settings: "opsz" 96;
   white-space: nowrap;
-}
-
-.contact__char {
-  will-change: transform;
 }
 
 .contact__serif {
@@ -82,21 +69,24 @@
 
 .contact .btn--solid {
   background: var(--ink);
-  color: var(--accent);
+  color: var(--bone);
+}
+
+@media (hover: hover) {
+  .contact .btn--solid:hover,
+  .contact .btn--line:hover {
+    background: var(--on-accent);
+    color: var(--accent-ink);
+  }
 }
 
 .contact .btn--line {
-  border-color: var(--ink);
-}
-
-.contact .btn--line:hover {
-  background: var(--ink);
-  color: var(--accent);
+  border-color: var(--on-accent);
 }
 
 .contact__links {
   list-style: none;
-  border-top: 1.5px solid var(--ink);
+  border-top: 1.5px solid rgb(255 255 255 / 0.7);
 }
 
 .contact__links a {
@@ -104,7 +94,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.95rem 0;
-  border-bottom: 1px solid rgb(14 14 14 / 0.22);
+  border-bottom: 1px solid rgb(255 255 255 / 0.25);
   font: 650 1.1rem/1.2 var(--f-display);
   transition: padding 0.45s var(--e-out);
 }
@@ -144,14 +134,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.1rem;
-  background: #1a1a1a;
+  background: #1b1a26;
   font: 650 1rem/1 var(--f-display);
   transition: background-color 0.3s, color 0.3s;
 }
 
 .contact__send-res {
   font: 600 0.75rem/1 var(--f-mono);
-  color: #7bd88f;
+  color: var(--mint);
 }
 
 .contact__send:hover {

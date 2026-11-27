@@ -1,11 +1,14 @@
 import { useRef } from "react";
 import { gsap, SplitText, useGSAP, ease, MQ } from "../lib/gsap";
+import { usePlayWhenVisible } from "../lib/usePlayWhenVisible";
 import { about, profile } from "../data/profile";
 import { SectionLabel } from "./ui";
+import Avatar from "./Avatar";
 import "./About.css";
 
 export default function About() {
   const root = useRef(null);
+  usePlayWhenVisible(root); // avatar idle loops + ring spin run only while visible
 
   useGSAP(
     () => {
@@ -18,7 +21,7 @@ export default function About() {
         const split = SplitText.create(statement, { type: "words", wordsClass: "about__w" });
         gsap.fromTo(
           split.words,
-          { opacity: 0.12 },
+          { opacity: 0.14 },
           {
             opacity: 1,
             ease: "none",
@@ -27,15 +30,15 @@ export default function About() {
           }
         );
 
-        // Portrait: circular iris reveal, then slow zoom-out while scrolling.
-        const photo = q(".about__photo")[0];
-        gsap.fromTo(
-          q(".about__photo-mask"),
-          { clipPath: "circle(0% at 50% 50%)" },
-          { clipPath: "circle(50% at 50% 50%)", duration: 1.6, ease: ease.inOut, scrollTrigger: { trigger: photo, start: "top 82%", once: true } }
-        );
-        gsap.fromTo(q(".about__photo img"), { scale: 1.4 }, { scale: 1.08, ease: "none", scrollTrigger: { trigger: photo, start: "top bottom", end: "bottom top", scrub: true } });
-        gsap.to(q(".about__ring"), { rotate: 360, duration: 22, ease: "none", repeat: -1 });
+        // Avatar pops in once (transform + opacity only: cheap).
+        gsap.from(q(".about__portrait .avatar"), {
+          scale: 0.6,
+          rotate: -12,
+          autoAlpha: 0,
+          duration: 1.3,
+          ease: "back.out(1.5)",
+          scrollTrigger: { trigger: q(".about__portrait")[0], start: "top 80%", once: true },
+        });
 
         // Stats count up once.
         const nums = q(".stat__num");
@@ -45,7 +48,7 @@ export default function About() {
           el.textContent = "0";
           gsap.to(n, {
             v: end,
-            duration: 2,
+            duration: 1.8,
             ease: "power3.out",
             scrollTrigger: { trigger: el, start: "top 92%", once: true },
             onUpdate: () => (el.textContent = Math.round(n.v)),
@@ -63,11 +66,9 @@ export default function About() {
       <SectionLabel index="01" method="GET" path="/about" />
 
       <div className="about__grid">
-        <figure className="about__photo">
-          <div className="about__photo-mask">
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="460" height="460" loading="lazy" />
-          </div>
-          <svg className="about__ring" viewBox="0 0 200 200" aria-hidden="true">
+        <figure className="about__portrait">
+          <Avatar />
+          <svg className="about__ring loop" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <path id="about-ring" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" />
             </defs>

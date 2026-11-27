@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MQ } from "../lib/gsap";
-import { scrollToTarget } from "../lib/smoothScroll";
+import { scrollToTarget } from "../lib/scroll";
 import { profile } from "../data/profile";
 import { LocalTime } from "./ui";
 import "./Footer.css";
@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
         <div>
           <p className="footer__k">Colophon</p>
-          <p>Built with React, GSAP &amp; Lenis. Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono.</p>
+          <p>Built with React &amp; GSAP. Set in Bricolage Grotesque, Instrument Serif &amp; JetBrains Mono.</p>
         </div>
         <button className="footer__top-btn" type="button" onClick={() => scrollToTarget("#top")}>
           Back to top <span aria-hidden="true">↑</span>

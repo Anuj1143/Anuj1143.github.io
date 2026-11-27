@@ -15,7 +15,7 @@
 
 .marquee__band--accent {
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   transform: rotate(-2.5deg);
   z-index: 1;
 }
@@ -26,10 +26,22 @@
   transform: rotate(2deg);
 }
 
+/* Each track holds two copies of the list, so -50% loops seamlessly. */
 .marquee__track {
   display: flex;
   width: max-content;
-  will-change: transform;
+  animation: marquee 42s linear infinite;
+}
+
+.marquee__track--reverse {
+  animation-direction: reverse;
+  animation-duration: 48s;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .marquee__group {
@@ -60,5 +72,5 @@
 }
 
 .marquee__band--ink .marquee__star {
-  color: var(--accent);
+  color: var(--mint);
 }

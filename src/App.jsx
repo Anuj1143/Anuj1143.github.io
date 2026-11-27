@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "./lib/gsap";
-import { initSmoothScroll, destroySmoothScroll, getLenis, scrollToTarget } from "./lib/smoothScroll";
+import { scrollToTarget } from "./lib/scroll";
 import { useReveals } from "./lib/useReveals";
 
 import Preloader from "./components/Preloader";
@@ -24,17 +24,10 @@ export default function App() {
   const mainRef = useRef(null);
 
   useEffect(() => {
-    const lenis = initSmoothScroll();
-    lenis?.stop(); // locked while the preloader runs
-    return () => destroySmoothScroll();
-  }, []);
-
-  useEffect(() => {
     if (!booted) return;
-    document.documentElement.classList.remove("is-loading");
-    getLenis()?.start();
+    document.documentElement.classList.remove("is-loading"); // page was scroll-locked during the preloader
     ScrollTrigger.refresh();
-    if (location.hash) scrollToTarget(location.hash, { immediate: true, focus: false });
+    if (location.hash) scrollToTarget(location.hash, { instant: true, focus: false });
   }, [booted]);
 
   const onReveal = useCallback(() => setBooted(true), []);
@@ -62,7 +55,6 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <div className="grain" aria-hidden="true" />
     </>
   );
 }

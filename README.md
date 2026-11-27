@@ -1,6 +1,6 @@
 # Anuj Mourya: Portfolio
 
-A motion-designed portfolio for a full-stack Java developer (Spring Boot × React), built with **React 19 + Vite**, **GSAP 3.15** (ScrollTrigger, SplitText, ScrambleText, CustomEase) and **Lenis** smooth scroll.
+A motion-designed portfolio for a full-stack Java developer (Spring Boot × React), built with **React 19 + Vite** and **GSAP 3.15** (ScrollTrigger, SplitText, ScrambleText, CustomEase) on native scrolling, tuned to stay light (no smooth-scroll library, no full-screen effects).
 
 The concept: the site is framed as an **HTTP request**. Sections are routes (`GET /about`, `TRACE /request`, `POST /contact`), the preloader is a Spring Boot startup log, and the centrepiece pins the page while one real login request from the Auth App travels through the filter chain, controller, service, repository and database, then returns `200 OK`.
 
@@ -15,7 +15,7 @@ npm run preview    # serve the production build
 
 ## Update the content
 
-**Everything the site says lives in [`src/data/profile.js`](src/data/profile.js)**: name, links, stats, projects, the lifecycle code snippets, skills and experience. Edit that file and the layout and animations adapt. Assets live in `public/` (`anuj.jpg`, `Anuj_Mourya_Resume.pdf`, `favicon.svg`).
+**Everything the site says lives in [`src/data/profile.js`](src/data/profile.js)**: name, links, stats, projects, the lifecycle code snippets, skills and experience. Edit that file and the layout and animations adapt. Assets live in `public/` (`Anuj_Mourya_Resume.pdf`, `favicon.svg`, `og.jpg` link-preview card). The cartoon avatar is `src/assets/avatar.svg` (edit colours/shapes there).
 
 - Add a project: append to `projects` (the `visual` key picks a mock-up in `src/components/ProjectVisuals.jsx`; reuse one or add a new component to `VISUALS`).
 - Hide the phone number: set `profile.phone = null`.
@@ -26,7 +26,9 @@ npm run preview    # serve the production build
 | Where | What |
 | --- | --- |
 | `src/lib/gsap.js` | Plugin registration and **motion tokens** (eases `am-out` / `am-inOut`, durations, staggers, media queries). Tune the site's feel here. |
-| `src/lib/smoothScroll.js` | Lenis driven by `gsap.ticker`, synced to ScrollTrigger; `scrollToTarget()` for anchors (also moves focus). |
+| `src/lib/scroll.js` | Native smooth `scrollToTarget()` for anchors (also moves focus) and `lockScroll()` for the mobile menu. |
+| `src/lib/usePlayWhenVisible.js` | Adds `.is-playing` while a section is on screen; CSS loops marked `.loop` (badge, rings, marquee, avatar) pause off screen. |
+| `src/styles/base.css` | **Colour tokens**: frost / midnight / violet / mint. Change the whole theme there. |
 | `src/lib/useReveals.js` | Declarative reveals: add `data-split="lines"`, `data-reveal`, `data-scramble-text` or `data-parallax` to any element. |
 | Components | Bespoke timelines: preloader boot log, hero char rise + variable-font "living type", velocity marquee, scroll-lit statement, pinned request lifecycle, stacking project cards, bento spotlight, timeline draw, kinetic contact headline. |
 

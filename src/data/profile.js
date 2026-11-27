@@ -23,7 +23,6 @@ export const profile = {
   // Set `phone` to null if you'd rather not show it publicly.
   phone: { label: "+91 81270 71885", href: "tel:+918127071885" },
   resume: `${BASE}Anuj_Mourya_Resume.pdf`,
-  photo: `${BASE}anuj.jpg`,
   host: "anuj1143.github.io", // shown in the playful HTTP snippets
   socials: [
     { label: "GitHub", handle: "@Anuj1143", href: "https://github.com/Anuj1143" },

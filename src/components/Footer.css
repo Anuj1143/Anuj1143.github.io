@@ -29,7 +29,7 @@
 }
 
 .footer__links a:hover {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .footer__top-btn {

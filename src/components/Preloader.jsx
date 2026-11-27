@@ -30,7 +30,7 @@ export default function Preloader({ onReveal }) {
       const seen = sessionStorage.getItem(SEEN_KEY) === "1";
       const q = gsap.utils.selector(root);
       const counter = q(".pre__count")[0];
-      const total = seen ? 0.7 : 2.2;
+      const total = seen ? 0.45 : 1.4; // short: the intro should never feel like waiting
       const n = { v: 0 };
 
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
@@ -48,9 +48,9 @@ export default function Preloader({ onReveal }) {
       tl.addPause(">", () => document.fonts.ready.then(() => tl.play()));
 
       tl.addLabel("exit")
-        .to(q(".pre__content"), { yPercent: -12, autoAlpha: 0, duration: 0.6, ease: "power2.in" }, "exit")
-        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 1.15, ease: ease.inOut }, "exit+=0.25")
-        .add(() => onReveal(), "exit+=0.45")
+        .to(q(".pre__content"), { yPercent: -12, autoAlpha: 0, duration: 0.45, ease: "power2.in" }, "exit")
+        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: ease.inOut }, "exit+=0.15")
+        .add(() => onReveal(), "exit+=0.3")
         .add(() => {
           sessionStorage.setItem(SEEN_KEY, "1");
           setGone(true);

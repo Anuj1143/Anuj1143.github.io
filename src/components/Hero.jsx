@@ -1,12 +1,14 @@
 import { useRef } from "react";
-import { gsap, ScrollTrigger, SplitText, useGSAP, ease, MQ } from "../lib/gsap";
-import { scrollToTarget } from "../lib/smoothScroll";
+import { gsap, SplitText, useGSAP, ease, MQ } from "../lib/gsap";
+import { scrollToTarget } from "../lib/scroll";
+import { usePlayWhenVisible } from "../lib/usePlayWhenVisible";
 import { profile } from "../data/profile";
 import { LocalTime, Magnetic } from "./ui";
 import "./Hero.css";
 
 export default function Hero({ booted }) {
   const root = useRef(null);
+  usePlayWhenVisible(root); // the badge's CSS spin pauses once the hero is off screen
 
   useGSAP(
     () => {
@@ -27,21 +29,15 @@ export default function Hero({ booted }) {
         });
         const intro = SplitText.create(q(".hero__intro"), { type: "lines", mask: "lines" });
 
-        const tl = gsap.timeline({ delay: 0.1 });
-        tl.from(name.chars, {
-          yPercent: 118,
-          rotate: 7,
-          transformOrigin: "0% 100%",
-          duration: 1.5,
-          stagger: 0.055,
-          ease: ease.out,
-        })
-          .from(q(".hero__gridline"), { scaleY: 0, transformOrigin: "50% 0%", duration: 1.8, stagger: 0.06, ease: ease.inOut }, 0)
-          .from(intro.lines, { yPercent: 110, duration: 1.2, stagger: 0.08 }, 0.55)
-          .from(q(".hero__meta > *, .hero__caption"), { y: 18, autoAlpha: 0, duration: 1, stagger: 0.07 }, 0.6)
-          .from(q(".hero__ctas .magnetic"), { y: 30, autoAlpha: 0, duration: 1, stagger: 0.08 }, 0.8)
-          .from(q(".badge"), { scale: 0, rotate: -160, duration: 1.6, ease: "back.out(1.3)" }, 0.7)
-          // let chars grow past the line box once they've landed (for the hover effect)
+        gsap
+          .timeline({ delay: 0.05 })
+          .from(name.chars, { yPercent: 118, rotate: 7, transformOrigin: "0% 100%", duration: 1.3, stagger: 0.05, ease: ease.out })
+          .from(q(".hero__gridline"), { scaleY: 0, transformOrigin: "50% 0%", duration: 1.5, stagger: 0.05, ease: ease.inOut }, 0)
+          .from(intro.lines, { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.45)
+          .from(q(".hero__meta > *, .hero__caption"), { y: 18, autoAlpha: 0, duration: 0.9, stagger: 0.06 }, 0.5)
+          .from(q(".hero__ctas .magnetic"), { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, 0.65)
+          .from(q(".badge"), { scale: 0, rotate: -160, duration: 1.4, ease: "back.out(1.3)" }, 0.6)
+          // let chars rise past the line box once they've landed (for the hover lift)
           .add(() => gsap.set(name.masks, { overflow: "visible" }));
 
         // ── 2. Scroll-out: the two lines drift apart, content sinks + fades ──
@@ -52,24 +48,11 @@ export default function Hero({ booted }) {
           .to(q(".hero__inner"), { yPercent: 22, ease: "none" }, 0)
           .to(q(".hero__bottom, .hero__meta"), { autoAlpha: 0, ease: "none" }, 0);
 
-        // ── 3. Rotating badge: constant spin, kicks with scroll velocity ────
-        const spin = gsap.to(q(".badge__ring"), { rotate: 360, duration: 14, ease: "none", repeat: -1 });
-        ScrollTrigger.create({
-          trigger: root.current,
-          start: "top top",
-          end: "bottom top",
-          onUpdate: (self) => {
-            const v = gsap.utils.clamp(-6, 6, self.getVelocity() / 250);
-            gsap.to(spin, { timeScale: 1 + v, duration: 0.2, overwrite: true });
-            gsap.to(spin, { timeScale: 1, duration: 1.2, delay: 0.2 });
-          },
-        });
-
-        // ── 4. Living type: letters thin out near the cursor (variable wght axis)
+        // ── 3. Hover lift: letters near the cursor rise a little ──────────────
+        // Transform-only (GPU), so it never re-lays-out the huge type.
         if (fine) {
           const chars = name.chars;
-          gsap.set(chars, { "--wght": 800 }); // seed the CSS var before quickTo reads it
-          const setters = chars.map((c) => gsap.quickTo(c, "--wght", { duration: 0.7, ease: "power3.out" }));
+          const lift = chars.map((c) => gsap.quickTo(c, "yPercent", { duration: 0.6, ease: "power3.out" }));
           let centers = [];
           const measure = () => {
             centers = chars.map((c) => {
@@ -77,18 +60,17 @@ export default function Hero({ booted }) {
               return [r.left + r.width / 2, r.top + r.height / 2];
             });
           };
-          const RADIUS = Math.max(window.innerWidth * 0.2, 260);
+          const RADIUS = Math.max(window.innerWidth * 0.16, 220);
           const onMove = (e) => {
             if (!centers.length) measure();
             centers.forEach(([x, y], i) => {
-              const d = Math.hypot(e.clientX - x, e.clientY - y);
-              const t = Math.max(0, 1 - d / RADIUS);
-              setters[i](800 - 560 * t * t);
+              const t = Math.max(0, 1 - Math.hypot(e.clientX - x, e.clientY - y) / RADIUS);
+              lift[i](-14 * t * t);
             });
           };
           const reset = () => {
             centers = [];
-            setters.forEach((s) => s(800));
+            lift.forEach((l) => l(0));
           };
           const el = root.current;
           el.addEventListener("pointermove", onMove);
@@ -151,7 +133,7 @@ export default function Hero({ booted }) {
                 scrollToTarget("#about");
               }}
             >
-              <svg className="badge__ring" viewBox="0 0 200 200">
+              <svg className="badge__ring loop" viewBox="0 0 200 200">
                 <defs>
                   <path id="badge-path" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" />
                 </defs>

@@ -29,6 +29,9 @@ export const stagger = { chars: 0.035, words: 0.04, lines: 0.09, items: 0.08 };
 
 gsap.defaults({ ease: ease.out, duration: dur.m });
 
+// Don't recalculate every trigger when a phone's address bar shows/hides (avoids scroll jank).
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 /* Media queries used with gsap.matchMedia(): motion is opt-in, never forced. */
 export const MQ = {
   motion: "(prefers-reduced-motion: no-preference)",

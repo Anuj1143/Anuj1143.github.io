@@ -1,0 +1,86 @@
+/* Idle animations for the avatar. All parts carry `.loop`, so they only run
+   while their section has `.is-playing` (see usePlayWhenVisible). */
+.avatar svg {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar .av-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-blink 5.5s infinite;
+}
+
+.avatar .av-head {
+  transform-origin: 200px 262px;
+  animation: av-bob 6s ease-in-out infinite alternate;
+}
+
+.avatar .av-glyphs {
+  animation: av-float 5s ease-in-out infinite alternate;
+}
+
+.avatar .av-glow {
+  animation: av-glow 3s ease-in-out infinite alternate;
+}
+
+.avatar .av-steam path {
+  opacity: 0.8;
+  animation: av-steam 2.8s ease-out infinite;
+}
+
+.avatar .av-steam path:nth-child(2) {
+  animation-delay: 1.4s;
+}
+
+@keyframes av-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes av-bob {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes av-float {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes av-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes av-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}

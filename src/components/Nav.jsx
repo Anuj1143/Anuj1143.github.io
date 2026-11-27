@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, ease, MQ } from "../lib/gsap";
-import { getLenis, scrollToTarget } from "../lib/smoothScroll";
+import { lockScroll, scrollToTarget } from "../lib/scroll";
 import { nav, profile } from "../data/profile";
 import { Magnetic } from "./ui";
 import "./Nav.css";
@@ -14,34 +14,61 @@ export default function Nav({ booted }) {
   const go = (e, id) => {
     e.preventDefault();
     setOpen(false);
+    lockScroll(false);
     scrollToTarget(`#${id}`);
     history.replaceState(null, "", `#${id}`);
   };
 
-  // Nav colour follows whatever section is underneath it (works with pins + sticky cards).
+  // Nav colour follows the section under it. An IntersectionObserver watches a
+  // 1px band at the nav's centre line, so there is no per-frame work on scroll.
   useEffect(() => {
     const header = root.current;
-    let raf = 0;
-    let current = "";
-    const sample = () => {
-      raf = 0;
-      const y = Math.min(header.offsetHeight / 2, 40);
-      const hit = document
-        .elementsFromPoint(window.innerWidth / 2, y)
-        .find((el) => !header.contains(el) && !el.closest(".cursor, .pre"));
-      const theme = hit?.closest("[data-theme]")?.dataset.theme || "light";
-      if (theme !== current) header.dataset.theme = current = theme;
-      // Past the hero, give the bar a frosted backdrop so it stays legible over content.
-      header.classList.toggle("is-scrolled", window.scrollY > window.innerHeight * 0.6);
+    const targets = document.querySelectorAll("main [data-theme], footer[data-theme]");
+    const active = new Set();
+    let io;
+
+    const apply = () => {
+      // the most specific themed element under the band wins (a card over its section)
+      const list = [...active];
+      const pick = list.find((el) => !list.some((o) => o !== el && el.contains(o)));
+      header.dataset.theme = pick?.dataset.theme || "light";
     };
-    const queue = () => (raf ||= requestAnimationFrame(sample));
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
-    queue();
+    const observe = () => {
+      io?.disconnect();
+      active.clear();
+      const y = Math.round(header.offsetHeight / 2);
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? active.add(e.target) : active.delete(e.target)));
+          apply();
+        },
+        { rootMargin: `-${y}px 0px -${Math.max(0, window.innerHeight - y - 1)}px 0px` }
+      );
+      targets.forEach((t) => io.observe(t));
+    };
+
+    // Past the hero, the bar gets a solid translucent backdrop (no blur: blur is costly on scroll).
+    let scrolled = false;
+    const onScroll = () => {
+      const next = window.scrollY > window.innerHeight * 0.6;
+      if (next !== scrolled) header.classList.toggle("is-scrolled", (scrolled = next));
+    };
+
+    let resizeTimer;
+    const onResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(observe, 150);
+    };
+
+    observe();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
-      cancelAnimationFrame(raf);
+      io?.disconnect();
+      clearTimeout(resizeTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -51,8 +78,8 @@ export default function Nav({ booted }) {
       if (!booted) return;
       const mm = gsap.matchMedia();
       mm.add(MQ.motion, () => {
-        gsap.from(".nav__inner > *", { yPercent: -140, duration: 1.1, stagger: 0.07, ease: ease.out, delay: 0.35 });
-        const hide = gsap.to(root.current, { yPercent: -110, duration: 0.45, ease: "power3.inOut", paused: true });
+        gsap.from(".nav__inner > *", { yPercent: -140, duration: 1, stagger: 0.06, ease: ease.out, delay: 0.25 });
+        const hide = gsap.to(root.current, { yPercent: -110, duration: 0.4, ease: "power3.inOut", paused: true });
         ScrollTrigger.create({
           start: 0,
           end: "max",
@@ -66,20 +93,16 @@ export default function Nav({ booted }) {
     { scope: root, dependencies: [booted] }
   );
 
-  // Mobile menu: curtain + staggered links, scroll locked while open.
-  // (Rendered as a sibling of <header>: the header gets transformed when it
-  // hides, and a transformed parent would trap a position:fixed overlay.)
+  // Mobile menu: curtain + staggered links, page scroll locked while open.
+  // (Rendered as a sibling of <header>: the header is transformed when it hides,
+  // and a transformed parent would trap a position:fixed overlay.)
   useGSAP(
     () => {
-      const lenis = getLenis();
-      if (!open || !menu.current) {
-        if (booted) lenis?.start();
-        return;
-      }
-      lenis?.stop();
+      lockScroll(open);
+      if (!open || !menu.current) return;
       gsap.set(root.current, { yPercent: 0 });
-      gsap.fromTo(menu.current, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: ease.inOut });
-      gsap.fromTo(menu.current.querySelectorAll(".mnav__link"), { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.06, delay: 0.25, ease: ease.out });
+      gsap.fromTo(menu.current, { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: ease.inOut });
+      gsap.fromTo(menu.current.querySelectorAll(".mnav__link"), { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.05, delay: 0.2, ease: ease.out });
     },
     { dependencies: [open] }
   );
@@ -93,47 +116,47 @@ export default function Nav({ booted }) {
 
   return (
     <>
-    <header className={`nav ${open ? "is-open" : ""}`} ref={root} data-theme="light">
-      <div className="nav__inner">
-        <a className="nav__brand" href="#top" onClick={(e) => go(e, "top")} aria-label={`${profile.name}, back to top`}>
-          <span className="nav__mono">{profile.initials}</span>
-          <span className="nav__name">
-            {profile.name}
-            <span className="nav__role">{profile.role}</span>
-          </span>
-        </a>
-
-        <nav className="nav__links" aria-label="Primary">
-          <ul>
-            {nav.map((l, i) => (
-              <li key={l.id}>
-                <a href={`#${l.id}`} onClick={(e) => go(e, l.id)}>
-                  <span className="nav__idx">0{i + 1}</span>
-                  <span className="roll">
-                    <span>{l.label}</span>
-                    <span aria-hidden="true">{l.label}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <Magnetic className="nav__cta-wrap" strength={0.25}>
-          <a className="nav__cta" href={profile.resume} download>
-            Résumé <span aria-hidden="true">↓</span>
+      <header className={`nav ${open ? "is-open" : ""}`} ref={root} data-theme="light">
+        <div className="nav__inner">
+          <a className="nav__brand" href="#top" onClick={(e) => go(e, "top")} aria-label={`${profile.name}, back to top`}>
+            <span className="nav__mono">{profile.initials}</span>
+            <span className="nav__name">
+              {profile.name}
+              <span className="nav__role">{profile.role}</span>
+            </span>
           </a>
-        </Magnetic>
 
-        <button className="nav__menu" type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
-          <span>{open ? "Close" : "Menu"}</span>
-          <span className="nav__burger" aria-hidden="true" />
-        </button>
-      </div>
-    </header>
+          <nav className="nav__links" aria-label="Primary">
+            <ul>
+              {nav.map((l, i) => (
+                <li key={l.id}>
+                  <a href={`#${l.id}`} onClick={(e) => go(e, l.id)}>
+                    <span className="nav__idx">0{i + 1}</span>
+                    <span className="roll">
+                      <span>{l.label}</span>
+                      <span aria-hidden="true">{l.label}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <Magnetic className="nav__cta-wrap" strength={0.25}>
+            <a className="nav__cta" href={profile.resume} download>
+              Résumé <span aria-hidden="true">↓</span>
+            </a>
+          </Magnetic>
+
+          <button className="nav__menu" type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
+            <span>{open ? "Close" : "Menu"}</span>
+            <span className="nav__burger" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
 
       {open && (
-        <div className="mnav" id="mobile-menu" ref={menu} data-theme="dark">
+        <div className="mnav" id="mobile-menu" ref={menu}>
           <ul>
             {nav.map((l, i) => (
               <li key={l.id}>

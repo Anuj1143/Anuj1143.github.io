@@ -55,17 +55,16 @@ export default function Stack() {
       });
 
       mm.add(`${MQ.fine} and ${MQ.motion}`, () => {
-        const grid = q(".bento")[0];
+        // Only the card under the pointer is updated: one rect read per move.
         const cards = q(".bento__card");
         const onMove = (e) => {
-          cards.forEach((c) => {
-            const r = c.getBoundingClientRect();
-            c.style.setProperty("--mx", `${e.clientX - r.left}px`);
-            c.style.setProperty("--my", `${e.clientY - r.top}px`);
-          });
+          const c = e.currentTarget;
+          const r = c.getBoundingClientRect();
+          c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          c.style.setProperty("--my", `${e.clientY - r.top}px`);
         };
-        grid.addEventListener("pointermove", onMove);
-        return () => grid.removeEventListener("pointermove", onMove);
+        cards.forEach((c) => c.addEventListener("pointermove", onMove));
+        return () => cards.forEach((c) => c.removeEventListener("pointermove", onMove));
       });
     },
     { scope: root }

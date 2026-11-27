@@ -28,12 +28,13 @@
 
 .pcard--accent {
   --card-bg: var(--accent);
-  --card-dim: rgb(14 14 14 / 0.72);
-  --card-line: rgb(14 14 14 / 0.2);
+  --card-fg: var(--on-accent);
+  --card-dim: rgb(255 255 255 / 0.82);
+  --card-line: rgb(255 255 255 / 0.3);
 }
 
 .pcard--ink {
-  --card-bg: #151515;
+  --card-bg: var(--ink-2);
   --card-fg: var(--bone);
   --card-dim: var(--bone-dim);
   --card-line: var(--line-dark);
@@ -161,7 +162,7 @@
 }
 
 .pcard--accent .pcard__visual {
-  background: rgb(14 14 14 / 0.12);
+  background: rgb(15 14 23 / 0.2);
 }
 
 .pcard__visual:hover {
@@ -175,10 +176,10 @@
 
 /* ── Mock window chrome ───────────────────────────────────────────────── */
 .mock {
-  --m-bg: #fbfaf7;
-  --m-fg: #151515;
-  --m-dim: #77736c;
-  --m-line: #e6e2da;
+  --m-bg: #fbfbfe;
+  --m-fg: #15141c;
+  --m-dim: #6f6b85;
+  --m-line: #e5e3ef;
   border-radius: 16px;
   background: var(--m-bg);
   color: var(--m-fg);
@@ -190,10 +191,10 @@
 }
 
 .mock--dark {
-  --m-bg: #0c0c0c;
-  --m-fg: #ece8e0;
-  --m-dim: #8e8a82;
-  --m-line: #262626;
+  --m-bg: #0d0c14;
+  --m-fg: #eceaf6;
+  --m-dim: #8e8aa3;
+  --m-line: #24222f;
   box-shadow:
     0 30px 60px -30px rgb(0 0 0 / 0.8),
     0 0 0 1px rgb(255 255 255 / 0.08);
@@ -308,7 +309,7 @@
 }
 
 .otp__cell:nth-child(-n + 6) {
-  border-color: #ff5b1f66;
+  border-color: rgb(var(--accent-rgb) / 0.45);
 }
 
 .otp__digit {
@@ -328,8 +329,8 @@
 .authcard__ok {
   padding: 0.3rem 0.5rem;
   border-radius: 999px;
-  background: #1f9d55;
-  color: #fff;
+  background: var(--mint);
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -344,11 +345,11 @@
 }
 
 .jwt__seg--h {
-  color: #e0441a;
+  color: #e5397f;
 }
 
 .jwt__seg--p {
-  color: #7c3aed;
+  color: var(--accent-ink);
 }
 
 .jwt__seg--s {
@@ -372,11 +373,11 @@
   height: 6px;
   margin-right: 0.35rem;
   border-radius: 50%;
-  background: #e0441a;
+  background: #e5397f;
 }
 
 .jwt__legend span:nth-child(2)::before {
-  background: #7c3aed;
+  background: var(--accent-ink);
 }
 
 .jwt__legend span:nth-child(3)::before {
@@ -394,7 +395,7 @@
   flex: 1;
   padding: 0.5rem 0.7rem;
   border-radius: 999px;
-  background: #f0ede7;
+  background: #efeef6;
   font-size: 0.68rem;
   color: var(--m-dim);
 }
@@ -418,7 +419,7 @@
   height: 1.15rem;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font: 700 0.62rem/1 var(--f-mono);
 }
 
@@ -464,7 +465,7 @@
     radial-gradient(circle at 62% 58%, var(--c) 0 6%, transparent 7%),
     radial-gradient(circle at 55% 30%, var(--b) 0 9%, transparent 10%),
     radial-gradient(circle at 50% 50%, var(--a) 0 52%, transparent 53%),
-    radial-gradient(circle at 50% 50%, #fff 0 64%, #e9e5dd 65% 70%, transparent 71%);
+    radial-gradient(circle at 50% 50%, #fff 0 64%, #e6e4ee 65% 70%, transparent 71%);
   box-shadow: 0 8px 14px -8px rgb(0 0 0 / 0.35);
 }
 
@@ -486,7 +487,7 @@
   padding: 0.2rem 0.3rem;
   border-radius: 5px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .food__toast {
@@ -508,20 +509,20 @@
   height: 1.3rem;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-weight: 800;
 }
 
 .food__ok {
   font: 700 0.6rem/1 var(--f-mono);
-  color: #7bd88f;
+  color: var(--mint);
 }
 
 .food__pay {
   padding: 0.6rem;
   border-radius: 10px;
-  background: #1f9d55;
-  color: #fff;
+  background: var(--mint);
+  color: var(--ink);
   text-align: center;
   font-size: 0.7rem;
   font-weight: 700;
@@ -572,6 +573,7 @@
 
 .api__m--post {
   background: var(--accent);
+  color: var(--on-accent);
 }
 
 .api__m--get {
@@ -597,11 +599,11 @@
   border-radius: 10px;
   background: #000;
   font: 500 0.64rem/1.7 var(--f-mono);
-  color: #d8d4cc;
+  color: #dcdaea;
 }
 
 .term__prompt {
-  color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .term__caret {
@@ -610,7 +612,7 @@
   height: 1em;
   margin-left: 2px;
   vertical-align: -0.15em;
-  background: #d8d4cc;
+  background: #dcdaea;
   animation: blink 1s steps(1) infinite;
 }
 
@@ -619,7 +621,7 @@
 }
 
 .term__out--ok {
-  color: #7bd88f;
+  color: var(--mint);
 }
 
 @keyframes blink {

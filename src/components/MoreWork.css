@@ -76,7 +76,7 @@
   padding: 0.25rem 0.55rem;
   border-radius: 999px;
   background: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 .more__desc {
@@ -110,7 +110,7 @@
   }
 
   .more__row:hover .more__idx {
-    color: var(--accent);
+    color: var(--accent-soft);
   }
 
   .more__row:hover .more__name {
@@ -123,7 +123,7 @@
 
   .more__row:hover .more__arrow {
     transform: rotate(45deg);
-    color: var(--accent);
+    color: var(--accent-soft);
   }
 }
 

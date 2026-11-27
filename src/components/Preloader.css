@@ -43,11 +43,11 @@
 }
 
 .pre__lvl {
-  color: #7bd88f;
+  color: var(--mint);
 }
 
 .pre__logger {
-  color: #8fb7ff;
+  color: var(--accent-soft);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -59,7 +59,7 @@
 }
 
 .pre__line:last-child .pre__msg {
-  color: var(--accent);
+  color: var(--mint);
 }
 
 .pre__bottom {
